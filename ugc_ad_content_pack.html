@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>UGC Ad Content Pack — The Golden Brew Café</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Mulish:wght@300;400;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0d0d0d;
+    --card: #161616;
+    --border: #2a2a2a;
+    --gold: #f5c842;
+    --orange: #ff6b35;
+    --cream: #f5f0e8;
+    --muted: #888;
+    --green: #3ecf8e;
+    --blue: #4a90e2;
+    --pink: #e24a8a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'Mulish', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* HEADER */
+  header {
+    background: #111;
+    border-bottom: 1px solid var(--border);
+    padding: 16px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
+  }
+  header .logo { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 800; color: var(--gold); }
+  header .badge { font-size: 0.7rem; background: var(--orange); color: #fff; padding: 3px 12px; border-radius: 20px; font-weight: 600; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #111 0%, #1a1200 50%, #111 100%);
+    padding: 64px 40px 56px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(245,200,66,0.08) 0%, transparent 70%);
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .hero .eyebrow { font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: 2.6rem; font-weight: 800; line-height: 1.1; margin-bottom: 12px; }
+  .hero h1 span { color: var(--gold); }
+  .hero p { color: var(--muted); font-size: 0.9rem; max-width: 520px; margin: 0 auto; }
+
+  /* MAIN */
+  main { max-width: 920px; margin: 0 auto; padding: 48px 24px 80px; }
+
+  /* TOOLS BAR */
+  .tools-bar {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 40px;
+    padding: 18px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    align-items: center;
+  }
+  .tools-bar .tl { font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
+  .tool { font-size: 0.72rem; background: #1f1f1f; border: 1px solid var(--border); color: var(--cream); padding: 4px 12px; border-radius: 20px; }
+
+  /* SECTION */
+  .section { margin-bottom: 40px; }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* PROMPT BOX */
+  .prompt-box {
+    background: #0a0a0a;
+    border: 1px solid #222;
+    border-left: 3px solid var(--orange);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+  }
+  .prompt-box .plabel { font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); margin-bottom: 6px; }
+  .prompt-box p { font-size: 0.82rem; color: #aaa; font-style: italic; }
+
+  /* HOOKS GRID */
+  .hooks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .hook-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    display: flex; gap: 12px; align-items: flex-start;
+    transition: border-color 0.2s;
+  }
+  .hook-card:hover { border-color: var(--gold); }
+  .hook-num { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--gold); opacity: 0.4; line-height: 1; min-width: 28px; }
+  .hook-text { font-size: 0.88rem; color: var(--cream); font-weight: 600; line-height: 1.4; }
+
+  /* SCRIPT CARD */
+  .script-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .script-header {
+    background: linear-gradient(90deg, #1f1700, #1a1a1a);
+    padding: 12px 20px;
+    display: flex; align-items: center; gap: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .script-header .sh-title { font-family: 'Syne', sans-serif; font-size: 0.82rem; font-weight: 700; color: var(--gold); }
+  .script-header .sh-duration { margin-left: auto; font-size: 0.65rem; color: var(--muted); background: #111; padding: 2px 10px; border-radius: 10px; }
+  .script-body { padding: 20px; }
+  .script-part { margin-bottom: 14px; }
+  .script-part .sp-label { font-size: 0.62rem; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); margin-bottom: 4px; }
+  .script-part .sp-text { font-size: 0.88rem; color: var(--cream); line-height: 1.7; }
+
+  /* PLATFORM TABS */
+  .platform-tabs { display: flex; gap: 0; margin-bottom: 0; border-radius: 10px 10px 0 0; overflow: hidden; border: 1px solid var(--border); border-bottom: none; }
+  .platform-tab {
+    flex: 1; padding: 10px; text-align: center;
+    font-size: 0.75rem; font-weight: 600; cursor: pointer;
+    background: #111; color: var(--muted);
+    border-right: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+  .platform-tab:last-child { border-right: none; }
+  .platform-tab.ig { }
+  .platform-tab.fb { }
+  .platform-tab.yt { }
+  .platform-content {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 0 0 12px 12px;
+  }
+  .platform-block { padding: 20px; border-bottom: 1px solid var(--border); }
+  .platform-block:last-child { border-bottom: none; }
+  .platform-block .pb-header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .platform-block .pb-icon { font-size: 1.1rem; }
+  .platform-block .pb-name { font-family: 'Syne', sans-serif; font-size: 0.8rem; font-weight: 700; }
+  .platform-block .pb-tag { margin-left: auto; font-size: 0.62rem; padding: 2px 10px; border-radius: 10px; font-weight: 600; }
+  .ig-tag { background: rgba(228,64,95,0.15); color: #e4405f; }
+  .fb-tag { background: rgba(66,103,178,0.15); color: #4267b2; }
+  .yt-tag { background: rgba(255,0,0,0.15); color: #ff0000; }
+  .platform-block .pb-script { font-size: 0.85rem; color: var(--cream); line-height: 1.8; }
+  .platform-block .pb-note { font-size: 0.72rem; color: var(--muted); margin-top: 8px; font-style: italic; }
+
+  /* CAPTIONS */
+  .caption-cards { display: flex; flex-direction: column; gap: 16px; }
+  .caption-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .caption-card .cc-platform { font-size: 0.62rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; font-weight: 700; }
+  .cc-ig { color: #e4405f; }
+  .cc-fb { color: #4267b2; }
+  .cc-yt { color: #ff0000; }
+  .caption-card .cc-hook { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; color: var(--cream); margin-bottom: 8px; }
+  .caption-card .cc-body { font-size: 0.85rem; color: #bbb; line-height: 1.8; margin-bottom: 10px; }
+  .caption-card .cc-cta { font-size: 0.85rem; font-weight: 600; color: var(--gold); margin-bottom: 10px; }
+  .caption-card .cc-tags { font-size: 0.78rem; color: var(--blue); }
+
+  /* SKILLS */
+  .skills-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 40px;
+  }
+  .skills-section h4 { font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tag { font-size: 0.72rem; background: #1a1a1a; border: 1px solid var(--border); color: var(--cream); padding: 4px 12px; border-radius: 20px; }
+
+  footer {
+    text-align: center; padding: 28px;
+    color: var(--muted); font-size: 0.72rem;
+    border-top: 1px solid var(--border);
+  }
+
+  @media(max-width:600px){
+    .hooks-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 1.8rem; }
+    header { padding: 14px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">☕ The Golden Brew × UGC Ads</div>
+  <span class="badge">Task 2 · Future Interns</span>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">AI Content Marketing · UGC Ad Pack</div>
+  <h1>AI-Generated <span>UGC Ad</span><br/>Content Pack</h1>
+  <p>Hooks, scripts, platform-adapted ads & captions — all created using structured AI prompts, documented for GitHub submission.</p>
+</div>
+
+<main>
+
+  <!-- Tools & Skills -->
+  <div class="tools-bar">
+    <span class="tl">Tools</span>
+    <span class="tool">Claude AI</span>
+    <span class="tool">ChatGPT</span>
+    <span class="tool">Google Docs</span>
+    <span class="tool">GitHub</span>
+  </div>
+
+  <div class="skills-section">
+    <h4>🎯 Skills Gained</h4>
+    <div class="skill-tags">
+      <span class="skill-tag">AI-driven Content Marketing</span>
+      <span class="skill-tag">UGC Ad Scripting</span>
+      <span class="skill-tag">Ad Psychology & Hooks</span>
+      <span class="skill-tag">Prompt Engineering for Conversions</span>
+      <span class="skill-tag">Brand Voice Adaptation</span>
+      <span class="skill-tag">Platform-Specific Copywriting</span>
+    </div>
+  </div>
+
+  <!-- SECTION 1: HOOKS -->
+  <div class="section">
+    <div class="section-title">🎣 Section 1 — Scroll-Stopping Hooks</div>
+
+    <div class="prompt-box">
+      <div class="plabel">📝 Prompt Used</div>
+      <p>"Write 5 scroll-stopping UGC-style hooks for a café called The Golden Brew. Each hook should be under 10 words, authentic, and work for Instagram Reels. Tone: casual and relatable."</p>
+    </div>
+
+    <div class="hooks-grid">
+      <div class="hook-card">
+        <div class="hook-num">01</div>
+        <div class="hook-text">This café ruined all other coffees for me.</div>
+      </div>
+      <div class="hook-card">
+        <div class="hook-num">02</div>
+        <div class="hook-text">POV: You finally found your perfect morning spot.</div>
+      </div>
+      <div class="hook-card">
+        <div class="hook-num">03</div>
+        <div class="hook-text">I came for the coffee. I stayed for everything else.</div>
+      </div>
+      <div class="hook-card">
+        <div class="hook-num">04</div>
+        <div class="hook-text">Stop doom-scrolling. Come here instead.</div>
+      </div>
+      <div class="hook-card" style="grid-column: span 2;">
+        <div class="hook-num">05</div>
+        <div class="hook-text">The latte that made me cancel my Starbucks order forever.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: AD SCRIPT -->
+  <div class="section">
+    <div class="section-title">📜 Section 2 — 30-Second UGC Ad Script</div>
+
+    <div class="prompt-box">
+      <div class="plabel">📝 Prompt Used</div>
+      <p>"Write a 30-second UGC ad script for The Golden Brew Café targeting young professionals aged 22–35. Include: a hook, problem, solution, and CTA. Tone: authentic, first-person, conversational."</p>
+    </div>
+
+    <div class="script-card">
+      <div class="script-header">
+        <span class="sh-title">🎬 Master Script — The Golden Brew Café</span>
+        <span class="sh-duration">⏱ 30 seconds</span>
+      </div>
+      <div class="script-body">
+        <div class="script-part">
+          <div class="sp-label">🎣 Hook (0–5s)</div>
+          <div class="sp-text">"Okay, I need to tell you about the café that completely changed my morning routine."</div>
+        </div>
+        <div class="script-part">
+          <div class="sp-label">😩 Problem (5–12s)</div>
+          <div class="sp-text">"I used to grab whatever coffee was fastest on my way to work — you know the ones. Burnt, bitter, and gone cold by the time I sat down. Every single morning."</div>
+        </div>
+        <div class="script-part">
+          <div class="sp-label">✅ Solution (12–24s)</div>
+          <div class="sp-text">"Then I found The Golden Brew. Single-origin beans, proper baristas, and honestly the most cozy corner I've ever worked from. Their signature espresso is smooth, not bitter — and the avocado toast? Don't even get me started."</div>
+        </div>
+        <div class="script-part">
+          <div class="sp-label">📣 CTA (24–30s)</div>
+          <div class="sp-text">"If you're in the area, just go. You'll thank me. Link in bio for the address — first coffee's on them with my code GOLDEN10."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: PLATFORM ADAPTED -->
+  <div class="section">
+    <div class="section-title">📱 Section 3 — Platform-Adapted Versions</div>
+
+    <div class="prompt-box">
+      <div class="plabel">📝 Prompt Used</div>
+      <p>"Adapt the above ad script for 3 platforms: 1. Instagram Reels (15 sec, casual), 2. Facebook Ad (formal, with offer), 3. YouTube Shorts (energetic, fast-paced). Keep the core message but adjust tone and length."</p>
+    </div>
+
+    <div class="platform-tabs">
+      <div class="platform-tab ig">📸 Instagram Reels</div>
+      <div class="platform-tab fb">👥 Facebook Ad</div>
+      <div class="platform-tab yt">▶️ YouTube Shorts</div>
+    </div>
+    <div class="platform-content">
+      <div class="platform-block">
+        <div class="pb-header">
+          <span class="pb-icon">📸</span>
+          <span class="pb-name">Instagram Reels</span>
+          <span class="pb-tag ig-tag">15 sec · Casual</span>
+        </div>
+        <div class="pb-script">
+          "This café ruined all other coffees for me — and I'm not even mad about it. 🫶 The Golden Brew hits different. Single-origin espresso, homemade pastries, vibes that make you actually want to stay. Come find your new favourite spot. Address in bio ☕"
+        </div>
+        <div class="pb-note">📌 Tip: Show B-roll of coffee being poured + cozy interior shots.</div>
+      </div>
+      <div class="platform-block">
+        <div class="pb-header">
+          <span class="pb-icon">👥</span>
+          <span class="pb-name">Facebook Ad</span>
+          <span class="pb-tag fb-tag">30 sec · Formal + Offer</span>
+        </div>
+        <div class="pb-script">
+          "Looking for a café that actually gets it right? The Golden Brew serves freshly roasted single-origin coffee, homemade bakes, and a relaxed space perfect for working or catching up with friends. Whether it's your morning espresso or a weekend brunch — we have something for everyone. Visit us this week and enjoy 10% off your first order with code GOLDEN10. Find us at [address] — we'd love to see you."
+        </div>
+        <div class="pb-note">📌 Tip: Use a clean product image with the offer text overlaid.</div>
+      </div>
+      <div class="platform-block">
+        <div class="pb-header">
+          <span class="pb-icon">▶️</span>
+          <span class="pb-name">YouTube Shorts</span>
+          <span class="pb-tag yt-tag">15 sec · Energetic</span>
+        </div>
+        <div class="pb-script">
+          "Wait — you haven't been to The Golden Brew yet?! Okay, stop everything. Best espresso in the city, pastries baked fresh every morning, and a space that actually makes you want to stay off your phone. I'm serious — go TODAY. Use code GOLDEN10 for your first visit. You're welcome."
+        </div>
+        <div class="pb-note">📌 Tip: Fast cuts, upbeat background music, text overlays on screen.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: CAPTIONS -->
+  <div class="section">
+    <div class="section-title">✍️ Section 4 — Ad Captions</div>
+
+    <div class="prompt-box">
+      <div class="plabel">📝 Prompt Used</div>
+      <p>"Write 3 ad captions for The Golden Brew Café for Instagram, Facebook, and YouTube. Each should have a hook line, 2–3 body sentences, a CTA, and 5 relevant hashtags. Tone: warm and community-focused."</p>
+    </div>
+
+    <div class="caption-cards">
+      <div class="caption-card">
+        <div class="cc-platform cc-ig">📸 Instagram Caption</div>
+        <div class="cc-hook">Your new morning ritual starts here. ☕</div>
+        <div class="cc-body">We believe your coffee break should feel like a proper break — not just a caffeine fix. At The Golden Brew, every cup is crafted with care, every bite is baked fresh, and every corner is yours to claim. Come as you are. Stay as long as you like.</div>
+        <div class="cc-cta">👉 Book your table or just walk in — we're always happy to see you. Link in bio.</div>
+        <div class="cc-tags">#TheGoldenBrew #CoffeeCommunity #LocalCafe #MorningVibes #SpecialtyCoffee</div>
+      </div>
+      <div class="caption-card">
+        <div class="cc-platform cc-fb">👥 Facebook Caption</div>
+        <div class="cc-hook">Great coffee. Great food. A space that feels like home.</div>
+        <div class="cc-body">The Golden Brew is your neighbourhood café for single-origin coffee, homemade pastries, and a relaxed atmosphere that's perfect for any occasion. Whether you're working remotely, meeting a friend, or just treating yourself — we've got exactly what you need. And this week, your first visit comes with 10% off using code GOLDEN10.</div>
+        <div class="cc-cta">📍 Visit us at [Your Address] | Open daily 7AM – 8PM</div>
+        <div class="cc-tags">#GoldenBrewCafe #CoffeeLovers #SupportLocal #BrunchGoals #CafeLife</div>
+      </div>
+      <div class="caption-card">
+        <div class="cc-platform cc-yt">▶️ YouTube Caption</div>
+        <div class="cc-hook">The café everyone in the city is talking about — and for good reason.</div>
+        <div class="cc-body">The Golden Brew isn't just a café — it's a whole vibe. From our signature espresso to our golden turmeric latte, every drink is made to order with quality you can actually taste. Our all-day menu, cozy interiors, and free Wi-Fi make it the perfect spot whether you're grinding through work or taking a proper day off.</div>
+        <div class="cc-cta">🔔 Subscribe for weekly café tours & coffee culture content. Use code GOLDEN10 on your first visit!</div>
+        <div class="cc-tags">#CafeVlog #CoffeeShopFinds #TheGoldenBrew #WorkFromCafe #CityEats</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  UGC Ad Content Pack · Task 2 · Future Interns Internship Programme<br/>
+  Generated using Claude AI · Documented with prompt logic · Ready for GitHub
+</footer>
+
+</body>
+</html>
